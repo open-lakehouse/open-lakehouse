@@ -1,0 +1,51 @@
+name: 'Set up Python + Poetry'
+description: >-
+  Install a pinned Python + Poetry and install project dependencies, with
+  Poetry's package cache keyed on poetry.lock. Centralizes the setup that was
+  duplicated across every CI job so caching lives in one place. Requires the
+  repo to be checked out first (it is a local action).
+
+inputs:
+  python-version:
+    description: 'Python version to install.'
+    default: '3.11'
+  groups:
+    description: >-
+      Poetry dependency groups to install (comma-separated, passed to
+      `--with`). Empty string installs the default group only.
+    default: 'dev'
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      id: python
+      uses: actions/setup-python@v6
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    # Install Poetry on the interpreter setup-python just installed, not the
+    # runner's default (3.14 on the Ubuntu 26.04 image). Poetry running on
+    # 3.14 picks pyarrow's sdist even for a 3.11 project env, and the source
+    # build fails. That rules out setup-python's `cache: poetry`, which needs
+    # Poetry on PATH before setup-python runs, so the cache is set up below.
+    - name: Install Poetry
+      shell: bash
+      run: pipx install --python "${{ steps.python.outputs.python-path }}" poetry==2.1.0
+
+    - name: Cache Poetry packages
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/pypoetry
+        key: poetry-${{ runner.os }}-py${{ steps.python.outputs.python-version }}-${{ hashFiles('poetry.lock') }}
+        restore-keys: |
+          poetry-${{ runner.os }}-py${{ steps.python.outputs.python-version }}-
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.groups }}" ]; then
+          poetry install --with ${{ inputs.groups }}
+        else
+          poetry install
+        fi
