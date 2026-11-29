@@ -18,27 +18,28 @@ inputs:
 runs:
   using: composite
   steps:
-    # Poetry must be on PATH BEFORE setup-python so setup-python's `cache: poetry`
-    # can locate the dependency cache. pipx on the runner installs to ~/.local/bin,
-    # which is already on PATH. Version pinned to match the rest of CI.
-    - name: Install Poetry
-      shell: bash
-      run: pipx install poetry==2.1.0
-
-    - name: Set up Python (with Poetry cache)
+    - name: Set up Python
       id: python
       uses: actions/setup-python@v6
       with:
         python-version: ${{ inputs.python-version }}
-        cache: poetry
 
-    # pipx installs Poetry on the runner's default Python (3.14 on the
-    # Ubuntu 26.04 image), and Poetry then builds the project env on that
-    # interpreter: pyarrow has no cp314 wheel at our pin and the source build
-    # fails. Point the env at the interpreter setup-python just installed.
-    - name: Use the pinned Python for the project env
+    # Install Poetry on the interpreter setup-python just installed, not the
+    # runner's default (3.14 on the Ubuntu 26.04 image). Poetry running on
+    # 3.14 picks pyarrow's sdist even for a 3.11 project env, and the source
+    # build fails. That rules out setup-python's `cache: poetry`, which needs
+    # Poetry on PATH before setup-python runs, so the cache is set up below.
+    - name: Install Poetry
       shell: bash
-      run: poetry env use "${{ steps.python.outputs.python-path }}"
+      run: pipx install --python "${{ steps.python.outputs.python-path }}" poetry==2.1.0
+
+    - name: Cache Poetry packages
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/pypoetry
+        key: poetry-${{ runner.os }}-py${{ steps.python.outputs.python-version }}-${{ hashFiles('poetry.lock') }}
+        restore-keys: |
+          poetry-${{ runner.os }}-py${{ steps.python.outputs.python-version }}-
 
     - name: Install dependencies
       shell: bash
