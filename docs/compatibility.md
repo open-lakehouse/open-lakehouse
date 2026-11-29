@@ -20,7 +20,7 @@ refresh the relevant row does not merge.
 | Iceberg | 1.10.0 | Spark 4.1 | SDP table-format T3 suite |
 | Unity Catalog OSS | 0.5.0 (`unitycatalog:v0.5.0`) | — | `test_i44_i08_catalog_schema_delta_roundtrip` |
 | UC Spark connector | `unitycatalog-spark_2.13` 0.4.1 + `unitycatalog-client` 0.5.1 + `unitycatalog-hadoop` 0.5.1 | Spark 4.1 / Delta 4.3.1 | catalog-managed Delta T3 |
-| MLflow | 3.14 (`mlflow:v3.14.0-full`) | — | `test_mlflow` T3 |
+| MLflow | 3.16 (`mlflow:v3.16.1-full`) | — | `test_mlflow` T3 |
 | Kafka | cp-kafka 7.5.0 (≈ Apache 3.5) | — | `test_kafka_streaming` T2/T3 |
 | AWS SDK v2 | 2.24.6 | Hadoop 3.4.1 | S3 conformance T3 |
 | PostgreSQL | 16 | — | storage/lifecycle T3 |

@@ -4,13 +4,14 @@
 # boto3, so Postgres and S3 work out of the box) plus the AWS-specific entrypoint
 # that handles SNI TLS, managed-Postgres provisioning, and S3 artifact proxying.
 #
-# psql 16 is pulled from PGDG (not the distro default 13): libpq < 14 does not
-# send TLS SNI, and SNI-routed managed Postgres (Databricks Lakebase / Neon)
-# rejects such connections with "Connection does not have SNI".
+# psql 16 is pinned from PGDG rather than taken from the distro, so the client
+# does not move with the base image. libpq < 14 does not send TLS SNI, and
+# SNI-routed managed Postgres (Databricks Lakebase / Neon) rejects such
+# connections with "Connection does not have SNI".
 #
 # Built for linux/arm64 to match the Fargate ARM64 runtime (see
 # scripts/terraform/mlflow-ecr-push.sh). Build context is this directory.
-FROM ghcr.io/mlflow/mlflow:v3.13.0-full
+FROM ghcr.io/mlflow/mlflow:v3.16.1-full
 
 USER root
 

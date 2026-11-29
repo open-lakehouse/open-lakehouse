@@ -4,7 +4,7 @@ You are helping with **open-lakehouse**, a composable OSS lakehouse demo platfor
 
 ## Stack
 
-Spark 4.1 (Connect-first) · Kafka 3.5 · Airflow 3.1 · Delta 4.3 + Iceberg 1.10 (both extensions enabled) · Unity Catalog OSS 0.5.0 · MLflow 3.14 · SeaweedFS (S3) · PostgreSQL.
+Spark 4.1 (Connect-first) · Kafka 3.5 · Airflow 3.1 · Delta 4.3 + Iceberg 1.10 (both extensions enabled) · Unity Catalog OSS 0.5.0 · MLflow 3.16 · SeaweedFS (S3) · PostgreSQL.
 
 Catalogs (verified — see `.claude/skills/unity-catalog-oss/`):
 - `unity.<schema>.<table>` — Unity Catalog OSS via its Spark connector. **Delta only. Primary write path.**
@@ -68,7 +68,7 @@ For the full deterministic runbook, see `.claude/skills/lakehouse-lifecycle/star
 - Airflow 3.1.6
 - Unity Catalog OSS 0.5.0 (`unitycatalog/unitycatalog:v0.5.0` — official image; catalog-managed Delta. v0.5.1 has no container yet)
 - Unity Catalog Spark connector family 0.5.x: `unitycatalog-spark_2.13` 0.4.1 (newest published) + `unitycatalog-client` 0.5.1 + `unitycatalog-hadoop` 0.5.1 (this set unlocks catalog-managed Delta on Delta 4.3.1)
-- MLflow 3.14 (image base `ghcr.io/mlflow/mlflow:v3.14.0-full`)
+- MLflow 3.16 (image base `ghcr.io/mlflow/mlflow:v3.16.1-full`)
 - AWS SDK v2 2.24.6 (exact, for Hadoop 3.4.1 compatibility)
 
 ## Ports

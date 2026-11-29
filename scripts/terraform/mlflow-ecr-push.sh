@@ -3,7 +3,7 @@
 # (ARM64, for Fargate) and push it to Amazon ECR as a tagged release.
 #
 # The image is the AWS-specific layer in terraform/mlflow-ecs/docker (MLflow
-# v3.13.0-full + psql 16 for SNI + the AWS entrypoint). The `-full` base bundles
+# v3.16.1-full + psql 16 for SNI + the AWS entrypoint). The `-full` base bundles
 # psycopg2 + boto3, so Postgres and S3 work out of the box. No secrets are baked
 # in. The local stack uses the simpler image in docker/mlflow instead.
 #

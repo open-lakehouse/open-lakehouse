@@ -21,6 +21,7 @@ on:
       - 'scripts/tools/download-jars.sh'
       - 'config/spark/spark-defaults.conf.example'
       - 'docker-compose-*.yml'
+      - 'docker/**'
       - 'CLAUDE.md'
       - 'pyproject.toml'
       - 'tests/integration/**'
