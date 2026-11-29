@@ -121,9 +121,9 @@ def test_i48_mlflow_status_false_when_absent():
 
 
 # ---------------------------------------------------------------------------------
-# I-09 — MLflow 3.14 logs a run + artifact to S3 (SeaweedFS), readable back
+# I-09 — MLflow 3.16 logs a run + artifact to S3 (SeaweedFS), readable back
 # ---------------------------------------------------------------------------------
-# Runs inside mlflow-server (has mlflow 3.14 + boto3). Proves the durability model:
+# Runs inside mlflow-server (has mlflow 3.16 + boto3). Proves the durability model:
 # run metadata in PostgreSQL, artifact bytes in S3 under mlflow-artifacts/. The
 # "survives restart" property is inherent (nothing is in-memory) — asserted by
 # reading the run + artifact back through a fresh client after logging.
@@ -155,7 +155,7 @@ def test_i09_mlflow_314_run_artifact_in_s3():
     script = (
         "import mlflow, boto3, os, tempfile\n"
         "mlflow.set_tracking_uri('http://localhost:5000')\n"
-        "assert mlflow.__version__.startswith('3.14'), mlflow.__version__\n"
+        "assert mlflow.__version__.startswith('3.16'), mlflow.__version__\n"
         "mlflow.set_experiment('i09')\n"
         "with mlflow.start_run() as run:\n"
         "    rid = run.info.run_id\n"
