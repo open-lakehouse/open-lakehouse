@@ -1515,38 +1515,19 @@ cmd_setup() {
 
     # Step 4: Check JARs
     echo -e "\n${YELLOW}3. Checking JAR dependencies...${NC}"
-    local jars_dir="$PROJECT_ROOT/jars"
-    local required_jars=(
-        "iceberg-spark-runtime-4.0_2.13-1.10.0.jar"
-        "hadoop-aws-3.4.1.jar"
-        "aws-java-sdk-bundle-1.12.780.jar"
-        "bundle-2.24.6.jar"
-        "postgresql-42.7.4.jar"
-    )
-    local missing_jars=0
-    for jar in "${required_jars[@]}"; do
-        if [ ! -f "$jars_dir/$jar" ]; then
-            echo -e "  ${RED}✗${NC} Missing $jar"
-            missing_jars=1
-        fi
-    done
-
-    if [ $missing_jars -eq 1 ]; then
-        echo -e "\n${YELLOW}Downloading missing JARs...${NC}"
-        if [ -f "$PROJECT_ROOT/scripts/tools/download-jars.sh" ]; then
-            bash "$PROJECT_ROOT/scripts/tools/download-jars.sh"
+    # download-jars.sh owns the jar list: it fetches what is missing and checks
+    # what is present (size + sha256), so a version bump there is picked up
+    # here without a second list to keep in sync.
+    if [ -f "$PROJECT_ROOT/scripts/tools/download-jars.sh" ]; then
+        if bash "$PROJECT_ROOT/scripts/tools/download-jars.sh"; then
+            echo -e "${GREEN}✓${NC} All required JARs present"
         else
-            echo -e "${RED}✗${NC} download-jars.sh not found"
+            echo -e "${RED}✗${NC} JAR download or verification failed"
             has_errors=1
         fi
     else
-        echo -e "${GREEN}✓${NC} All required JARs present"
-        # Verify JAR checksums if available
-        if [ -f "$PROJECT_ROOT/scripts/tools/download-jars.sh" ]; then
-            bash "$PROJECT_ROOT/scripts/tools/download-jars.sh" --verify-only 2>/dev/null && \
-                echo -e "  ${GREEN}✓${NC} JAR checksums verified" || \
-                echo -e "  ${YELLOW}!${NC} JAR checksum verification skipped"
-        fi
+        echo -e "${RED}✗${NC} download-jars.sh not found"
+        has_errors=1
     fi
 
     # Step 5: Install Python dependencies
