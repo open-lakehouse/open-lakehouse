@@ -95,6 +95,31 @@ jobs:
       - name: pytest (unit only, no docker)
         run: poetry run pytest tests/ --ignore=tests/integration -v
 
+  # Nothing else builds or boots the Airflow image, so a broken Dockerfile or
+  # a component that crashes after start-up reached main unseen. This builds
+  # it from scratch and waits until all four components are healthy and a DAG
+  # has been parsed, in an isolated Compose project.
+  airflow-clean-install:
+    name: Airflow clean install
+    runs-on: ubuntu-latest
+    needs: lint
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - run: pipx install --python "$(command -v python)" poetry==2.1.0
+
+      - run: poetry install --with dev,test
+
+      - name: Build, boot and probe Airflow
+        env:
+          LAKEHOUSE_TEST_FRESH_INSTALL: '1'
+        run: poetry run pytest tests/integration/test_airflow_clean_install.py -v
+
   spark-image-pull:
     name: Verify Spark 4.1 image pulls
     runs-on: ubuntu-latest

@@ -48,10 +48,12 @@ BASE_SERVICES = {
     "kafka": ["zookeeper", "kafka"],
     "unity-catalog": ["unity-catalog", "unity-catalog-ui"],
     "airflow": [
+        "airflow-permissions",
         "airflow-init",
         "airflow-webserver",
         "airflow-scheduler",
         "airflow-triggerer",
+        "airflow-dag-processor",
     ],
     "mlflow": ["mlflow", "mlflow-agent"],
     "notebooks": ["jupyter"],
