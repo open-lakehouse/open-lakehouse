@@ -44,6 +44,20 @@ x-airflow-common:
       condition: service_completed_successfully
 
 services:
+  # ./logs/airflow is a bind mount owned by whoever created it on the host, and
+  # Airflow runs as uid 50000, so on a Linux host it can't write its logs there
+  # and the DAG processor crashes on its first parse. Hand the directory to the
+  # Airflow user before anything else starts.
+  airflow-permissions:
+    <<: *airflow-common
+    user: "0:0"
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - mkdir -p /opt/airflow/logs && chown -R "${AIRFLOW_UID:-50000}:0" /opt/airflow/logs
+    depends_on: []
+    restart: "no"
+
   airflow-init:
     <<: *airflow-common
     entrypoint: /bin/bash
@@ -71,7 +85,9 @@ services:
         echo "Airflow initialization complete"
     environment:
       <<: *airflow-common-env
-    depends_on: []
+    depends_on:
+      airflow-permissions:
+        condition: service_completed_successfully
     restart: "no"
 
   airflow-webserver:

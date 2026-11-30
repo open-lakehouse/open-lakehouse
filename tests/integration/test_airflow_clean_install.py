@@ -65,6 +65,11 @@ def test_airflow_clean_install(tmp_path):
         "with DAG('installation_check', schedule=None) as dag:\n"
         "    EmptyOperator(task_id='ready')\n"
     )
+    # Airflow's logs live on a host bind mount, as in docker-compose-airflow.yml:
+    # a directory the Airflow user (uid 50000) does not own until
+    # airflow-permissions hands it over.
+    logs = tmp_path / "logs"
+    logs.mkdir()
     for service in config["services"].values():
         service.pop("build", None)
         service.pop("container_name", None)
@@ -75,6 +80,7 @@ def test_airflow_clean_install(tmp_path):
         service["volumes"] = [
             f"{dags}:/opt/airflow/dags:ro",
             f"{ROOT / 'config/airflow'}:/opt/airflow/config:ro",
+            f"{logs}:/opt/airflow/logs",
         ]
         # Copy the anchor's environment before extending it.
         service["environment"] = dict(service["environment"])
@@ -87,7 +93,8 @@ def test_airflow_clean_install(tmp_path):
             service["environment"][key] = "${" + key + "}"
         service["environment"]["AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL"] = "5"
     config["services"]["airflow-init"]["depends_on"] = {
-        "postgres": {"condition": "service_healthy"}
+        "postgres": {"condition": "service_healthy"},
+        "airflow-permissions": {"condition": "service_completed_successfully"},
     }
     config["services"]["postgres"] = {
         "image": "postgres:16-alpine",
