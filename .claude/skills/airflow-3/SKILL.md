@@ -1,11 +1,11 @@
 ---
 name: airflow-3
-description: Apache Airflow 3.1 orchestration for this stack. Load when writing DAGs, dealing with the 2→3 migration gotchas, configuring Spark/Kafka connections, or debugging Airflow inside the docker-compose-airflow.yml setup.
+description: Apache Airflow 3.3 orchestration for this stack. Load when writing DAGs, dealing with the 2→3 migration gotchas, configuring Spark/Kafka connections, or debugging Airflow inside the docker-compose-airflow.yml setup.
 ---
 
-# Airflow 3.1
+# Airflow 3.3
 
-This stack runs Airflow 3.1.6 via `docker-compose-airflow.yml`. UI is on `http://localhost:8085` (default admin/admin — change in `.env` for any non-local use). Containers: `airflow-webserver`, `airflow-scheduler`, `airflow-triggerer`, plus a one-shot `airflow-init`.
+This stack runs Airflow 3.3.2 via `docker-compose-airflow.yml`. UI is on `http://localhost:8085` (default admin/admin — change in `.env` for any non-local use). Containers: `airflow-webserver`, `airflow-scheduler`, `airflow-triggerer`, plus a one-shot `airflow-init`.
 
 DAGs live in `dags/`. The directory is mounted into all Airflow containers; new files appear in the UI within ~30s.
 
@@ -121,4 +121,4 @@ docker exec -it airflow-scheduler airflow dags test <dag_id> $(date +%Y-%m-%d)
 - **`DAG import error: ModuleNotFoundError`** — the import is from a provider not installed. Add the provider to `docker/airflow/Dockerfile`'s `pip install` line and rebuild (`./lakehouse start airflow --rebuild`).
 - **`start_date in the future`** — DAG won't run until that date. Move `start_date` to a past date and clear the DAG state.
 - **Task stuck in `queued`** — scheduler can't allocate it. Check `airflow-scheduler` logs for "no available workers" — usually means the worker container crashed.
-- **`Database is locked` (SQLite)** — Airflow 3.1 defaults to PostgreSQL in our compose. If you see SQLite errors, something overrode the metadata URL — check `AIRFLOW__DATABASE__SQL_ALCHEMY_CONN`.
+- **`Database is locked` (SQLite)** — Airflow 3.3 defaults to PostgreSQL in our compose. If you see SQLite errors, something overrode the metadata URL — check `AIRFLOW__DATABASE__SQL_ALCHEMY_CONN`.

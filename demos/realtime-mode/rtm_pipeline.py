@@ -15,7 +15,7 @@ and call `writeStream._jwrite.trigger(...)`. Required output mode is
 Submit with spark-submit inside the spark-master-41 container:
 
     docker exec -d spark-master-41 /opt/spark/bin/spark-submit \\
-        --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.0 \\
+        --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.3 \\
         /demos/realtime-mode/rtm_pipeline.py
 
 Configuration is read from environment variables:
