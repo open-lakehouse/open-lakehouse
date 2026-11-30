@@ -75,7 +75,7 @@ JAR_LIST=(
     "unitycatalog-hadoop-0.5.1.jar|${MAVEN_BASE_URL}/io/unitycatalog/unitycatalog-hadoop/0.5.1/unitycatalog-hadoop-0.5.1.jar|40000"
     # Spark SQL Kafka connector — needed by any Structured Streaming job that
     # reads/writes Kafka (the realtime-mode demo, any streaming SDP source).
-    # `spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.0`
+    # `spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.3`
     # is the textbook path but fails on the stock apache/spark:4.1.0 image —
     # Ivy can't write to user.home=/nonexistent. Pre-downloading here lets
     # spark-submit use --jars instead.

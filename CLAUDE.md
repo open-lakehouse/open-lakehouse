@@ -34,7 +34,7 @@ Runs locally via Docker Compose; deploys to AWS via `terraform/`. Optional Datab
 | Delta ops (OPTIMIZE, VACUUM, UniForm) | `.claude/skills/delta-ops/` |
 | Unity Catalog OSS REST API + multi-engine | `.claude/skills/unity-catalog-oss/` |
 | Kafka + Structured Streaming | `.claude/skills/kafka-streaming/` |
-| Airflow 3.1 DAGs and 2→3 gotchas | `.claude/skills/airflow-3/` |
+| Airflow 3.3 DAGs and 2→3 gotchas | `.claude/skills/airflow-3/` |
 | MLflow tracking + AI Gateway | `.claude/skills/mlflow/` |
 | Cross-service work (delegated agent) | `.claude/agents/lakehouse-engineer.md` |
 | Human-facing setup | `README.md`, `docs/getting-started/` |

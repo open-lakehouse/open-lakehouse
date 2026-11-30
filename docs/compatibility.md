@@ -15,7 +15,7 @@ refresh the relevant row does not merge.
 
 | Component | Version | Runtime | Proven by |
 |-----------|---------|---------|-----------|
-| Spark | 4.1.0 (Scala 2.13, Java 21) | `apache/spark:4.1.0-scala2.13-java21-python3-r-ubuntu` | full T3 stack (`e2e.yml`) |
+| Spark | 4.1.3 (Scala 2.13, Java 21) | `apache/spark:4.1.3-scala2.13-java21-python3-r-ubuntu` | full T3 stack (`e2e.yml`) |
 | Delta | 4.3.1 | Spark 4.1 / Java 21 | `test_i02_delta_write_read_timetravel` (T4 `pass` leg) |
 | Iceberg | 1.10.0 | Spark 4.1 | SDP table-format T3 suite |
 | Unity Catalog OSS | 0.5.0 (`unitycatalog:v0.5.0`) | — | `test_i44_i08_catalog_schema_delta_roundtrip` |

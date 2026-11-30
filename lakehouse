@@ -1228,7 +1228,7 @@ cmd_consumer() {
     header "STARTING SPARK CONSUMER"
     local master_container
     master_container=$(resolve_container_name "$(get_spark_master_container)")
-    local kafka_package="org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.0"
+    local kafka_package="org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.3"
 
     echo -e "${YELLOW}Using Spark 4.1 ($master_container)${NC}"
     docker exec "$master_container" /opt/spark/bin/spark-submit \
@@ -3265,7 +3265,7 @@ Services:
   storage        SeaweedFS (S3, 8333) + PostgreSQL 16 (5432) — object store + metastore
   spark          Apache Spark 4.1 cluster (ports 7078, UI 8082)
   kafka          Kafka 3.6 + Zookeeper
-  airflow        Apache Airflow 3.1 (UI 8085)
+  airflow        Apache Airflow 3.3 (UI 8085)
   unity-catalog  Unity Catalog OSS 0.5.0 (REST API 8081)
   mlflow         MLflow 3.14 (tracking 5000, AI gateway 5001)
   delta-sharing  Delta Sharing server + re-signing proxy (HTTPS 8443) — via `share`, opt-in
