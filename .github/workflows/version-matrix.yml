@@ -6,8 +6,7 @@ name: Version matrix (T4)
 # rationale says they do. If a "bad" version starts passing, the rationale is
 # stale and a human must reconcile docs/testing.md before the pin can move.
 #
-# Delta is the canonical case: 4.3.1 is the pin, and 4.2.0 cannot do
-# catalog-managed Delta through the UC 0.5.x connector. Each leg swaps its Delta
+# Delta is the canonical case: 4.3.1 is the pin. Each leg swaps its Delta
 # onto the live classpath, brings up Spark + Unity Catalog, and runs two gates:
 #   I-02  path-based Delta write/append/read/time-travel (the stack is healthy)
 #   I-45  catalog-managed Delta through UCSingleCatalog (what the pin protects)
@@ -16,10 +15,16 @@ name: Version matrix (T4)
 # reason. A skipped or missing gate is red on every leg.
 #
 # Calibrated on the Ubuntu 26.04 runner (2026-10-26), with each leg confirmed to
-# load its own delta-spark/delta-storage jars: 4.3.1 passes both; 4.2.0 fails
-# I-45 with UC's `400 INVALID_ARGUMENT ... Invalid type_json`. Delta 4.3.0 was
+# load its own delta-spark/delta-storage jars: 4.3.1 passes both. Delta 4.3.0 was
 # recorded as NPE-ing through the UC connector, but on this jar set it passes
 # I-45 and every other UC gate (I-44, I-42, I-47), so it is no longer a leg.
+#
+# Delta 4.2.0 failed I-45 with UC's `400 INVALID_ARGUMENT ... Invalid type_json`
+# through the UC 0.5.x connector family, and was this matrix's `fail` leg. With
+# the UC 0.6.0 connector it passes I-02 and I-45 and creates a real
+# catalog-managed table (re-measured 2026-11-30: `catalogManaged` table feature,
+# UC table_type MANAGED), so it is now a `pass` leg: the matrix records that
+# 4.2.0 works on this jar set, while 4.3.1 stays the pin.
 
 on:
   pull_request:
@@ -63,9 +68,9 @@ jobs:
           - delta: "4.3.1"   # the pin — must PASS
             expect: pass
             signature: ""
-          - delta: "4.2.0"   # no catalog-managed Delta — I-45 must FAIL this way
-            expect: fail
-            signature: "Invalid type_json"
+          - delta: "4.2.0"   # failed I-45 on the UC 0.5.x connector; passes on 0.6.0
+            expect: pass
+            signature: ""
     steps:
       - uses: actions/checkout@v5
 
