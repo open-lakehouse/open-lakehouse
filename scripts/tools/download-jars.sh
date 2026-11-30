@@ -57,9 +57,8 @@ JAR_LIST=(
     "aws-java-sdk-bundle-1.12.780.jar|${MAVEN_BASE_URL}/com/amazonaws/aws-java-sdk-bundle/1.12.780/aws-java-sdk-bundle-1.12.780.jar|350000000"
     "bundle-2.24.6.jar|${MAVEN_BASE_URL}/software/amazon/awssdk/bundle/2.24.6/bundle-2.24.6.jar|400000000"
     "postgresql-42.7.4.jar|${MAVEN_BASE_URL}/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar|1000000"
-    # Delta 4.3.1 — ABI-verified on Spark 4.1/Java21 (I-02) and required for
-    # catalog-managed Delta via the UC 0.6.x connector family below. NOTE:
-    # 4.2.0 cannot do catalog-managed Delta (version-matrix.yml holds it); 4.0.x
+    # Delta 4.3.1: ABI-verified on Spark 4.1/Java21 (I-02), with catalog-managed
+    # Delta via the UC 0.6.x connector family below (I-45). NOTE: 4.0.x
     # breaks with NoSuchMethodError on org.apache.spark.internal.LogKey — do not
     # downgrade.
     "delta-spark_2.13-4.3.1.jar|${MAVEN_BASE_URL}/io/delta/delta-spark_2.13/4.3.1/delta-spark_2.13-4.3.1.jar|8000000"

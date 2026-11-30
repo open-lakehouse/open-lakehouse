@@ -16,7 +16,7 @@ guarantee here, the change is wrong, not the standard.
 1. **A pin is a tested claim, never a comment.** No jar/image/package version is
    "known good" until a test exercises the exact artifact on the exact runtime
    and asserts the behavior the pin exists to protect. The rationale for a pin
-   (e.g. "Delta 4.2.0 cannot do catalog-managed Delta") must exist as an
+   (e.g. "Delta 4.0.x breaks on the Spark 4.1 ABI") must exist as an
    *executable negative test*, so the reason survives after everyone who
    remembers it has moved on.
 2. **A skip is a failure on the gated path.** `pytest.skip` when the stack is
@@ -66,10 +66,11 @@ not evidence.
    time-travel and fails on `NoSuchMethodError`/`AbstractMethodError`, and I-45
    exercises catalog-managed Delta through Unity Catalog, which is what the pin
    protects. On this path neither test **may skip**; a skip fails the job.
-3. **The negative gate holds, for the recorded reason.** The matrix runs the
+3. **The negative gate holds, for the recorded reason.** A `fail` leg runs a
    known-bad version and asserts that I-02 still passes and I-45 fails with the
-   measured signature (Delta 4.2.0 → UC `Invalid type_json` on a catalog-managed
-   create). A bad version that fails for a different reason is red too. If a
+   measured signature. (Delta 4.2.0 → UC `Invalid type_json` on a catalog-managed
+   create was that leg until the UC 0.6.0 connector made it pass; it is a `pass`
+   leg now.) A bad version that fails for a different reason is red too. If a
    "bad" version starts passing, the pin's rationale is stale and must be
    re-documented; that is also a failure until a human reconciles it.
 4. **The compatibility matrix is updated from the run**, not by hand
@@ -91,9 +92,10 @@ Spark 4.1.0 (Scala 2.13 / Java 21) · Delta 4.3.1 · Iceberg 1.10.0 · UC OSS 0.
 (Spark connector 0.6.0 + client 0.6.0 + hadoop 0.6.0) · MLflow 3.14 · Kafka
 (cp-kafka 7.5.0 = Apache 3.5) · AWS SDK v2 2.24.6 · PostgreSQL 16.
 
-Known-bad, held by negative tests: Delta 4.2.0 (no catalog-managed Delta), UC
-connector 0.3.0 (pre-catalog-managed). Delta 4.3.0 was dropped from this list on
-2026-10-26: it no longer fails any UC gate (see `docs/compatibility.md`).
+Known-bad, held by negative tests: UC connector 0.3.0 (pre-catalog-managed).
+Delta 4.3.0 was dropped from this list on 2026-10-26 and Delta 4.2.0 on
+2026-11-30 (with the UC 0.6.0 connector): neither fails any UC gate now (see
+`docs/compatibility.md`).
 
 ## Supply chain
 

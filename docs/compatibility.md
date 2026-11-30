@@ -29,7 +29,6 @@ refresh the relevant row does not merge.
 
 | Component | Version | Failure | Held by |
 |-----------|---------|---------|---------|
-| Delta | 4.2.0 | cannot do catalog-managed Delta via the UC 0.6.x connector: a location-less create is rejected with UC `400 INVALID_ARGUMENT ... Invalid type_json` (I-45) | `version-matrix.yml` (`fail` leg, asserts that signature) |
 | Delta | 4.0.x | `NoSuchMethodError` on `org.apache.spark.internal.LogKey` (ABI mismatch on Spark 4.1) | I-02 rationale (add a matrix leg to enforce) |
 | UC connector | 0.3.0 | pre-catalog-managed; no managed-Delta write path | `verify-versions.sh` forbidden set (T0) |
 
@@ -40,3 +39,10 @@ refresh the relevant row does not merge.
 > (`AbstractDeltaCatalogClient.fromCatalogOptionsIfEnabled`). Re-measured on
 > 2026-10-26 with the jar set above, it passes I-45 and the other UC gates
 > (I-44, I-42, I-47), so it is no longer held as known-bad. 4.3.1 stays the pin.
+>
+> Delta 4.2.0 used to be listed here: through the UC 0.5.x connector family a
+> location-less (catalog-managed) create was rejected with UC `400
+> INVALID_ARGUMENT ... Invalid type_json` (I-45). With the UC 0.6.0 connector it
+> passes I-02 and I-45 and the table is catalog-managed (`catalogManaged` feature,
+> UC `MANAGED`; re-measured 2026-11-30), so it is no longer held as known-bad.
+> `version-matrix.yml` runs it as a `pass` leg. 4.3.1 stays the pin.
