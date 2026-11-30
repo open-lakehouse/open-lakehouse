@@ -323,10 +323,13 @@ wait_for_services() {
 
     # Kafka/Zookeeper (if started)
     if docker ps --format '{{.Names}}' | grep -q "^${zk_ct}$"; then
-        wait_for_service "Zookeeper" "nc -z localhost 2181" 30
+        # Ask the services themselves: a published port accepts connections
+        # (Docker's proxy) before the service listens, and a test overlay
+        # publishes no host port at all.
+        wait_for_service "Zookeeper" "docker exec $zk_ct cub zk-ready localhost:2181 2" 30
     fi
     if docker ps --format '{{.Names}}' | grep -q "^${kafka_ct}$"; then
-        wait_for_service "Kafka" "nc -z localhost 9092" 30
+        wait_for_service "Kafka" "docker exec $kafka_ct kafka-broker-api-versions --bootstrap-server localhost:9092" 90
     fi
 
     # Spark (if started)
