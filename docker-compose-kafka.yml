@@ -16,14 +16,30 @@ services:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
       KAFKA_OPTS: "-Dzookeeper.admin.serverPort=9999"
+    healthcheck:
+      test: ["CMD", "cub", "zk-ready", "localhost:2181", "5"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
     networks:
       - lakehouse-network
 
   kafka:
     image: confluentinc/cp-kafka:7.5.0
     container_name: kafka
+    # Start only once Zookeeper answers: the broker's startup check gives up
+    # after 40s and exits if its first connection is refused, and the restart
+    # covers a Zookeeper that goes away later.
     depends_on:
-      - zookeeper
+      zookeeper:
+        condition: service_healthy
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 10s
+      timeout: 15s
+      retries: 12
+      start_period: 20s
     ports:
       - "9092:19092"   # host localhost:9092 -> EXTERNAL listener (container 19092)
     environment:
